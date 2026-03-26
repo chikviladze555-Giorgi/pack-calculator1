@@ -1,5 +1,7 @@
 # Order Packs Calculator
 
+**Live demo**: https://pack-calculator1.onrender.com/
+
 A Go HTTP API with a React frontend that calculates the optimal number of shipping packs for customer orders.
 
 ## Problem
