@@ -1,0 +1,169 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  border-bottom: 3px solid #e8a817;
+  padding-bottom: 0.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.sizes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.size-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.size-row input {
+  width: 140px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.size-row input:focus {
+  outline: none;
+  border-color: #e8a817;
+}
+
+.size-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #43a047;
+}
+
+.btn-primary:disabled {
+  background: #a5d6a7;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #333;
+  border: 2px solid #ddd;
+  padding: 0.55rem 1.1rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: #e8a817;
+}
+
+.btn-remove {
+  background: none;
+  color: #e53935;
+  border: 1px solid #e53935;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-remove:hover {
+  background: #ffebee;
+}
+
+.calc-input {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.calc-input label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.calc-input input {
+  width: 160px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.calc-input input:focus {
+  outline: none;
+  border-color: #e8a817;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 1rem;
+  border: 1px solid #e0e0e0;
+}
+
+th {
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
+tfoot td {
+  font-weight: 600;
+  background: #fafafa;
+}
+
+.msg-error {
+  color: #e53935;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.msg-success {
+  color: #4caf50;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}

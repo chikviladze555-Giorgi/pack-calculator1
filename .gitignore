@@ -1,0 +1,5 @@
+pack-calculator
+pack-calculator.exe
+frontend/node_modules/
+web/dist/
+.env
