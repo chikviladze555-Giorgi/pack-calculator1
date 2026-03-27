@@ -86,10 +86,16 @@ func TestCalculate(t *testing.T) {
 			expected: map[int]int{},
 		},
 		{
-			name:     "custom sizes",
+			name:     "hint case: sizes 5 and 12, order 14",
+			order:    14,
+			sizes:    []int{5, 12},
+			expected: map[int]int{5: 3},
+		},
+		{
+			name:     "custom sizes exact match",
 			order:    263,
 			sizes:    []int{23, 31, 53},
-			expected: map[int]int{53: 5},
+			expected: map[int]int{31: 7, 23: 2},
 		},
 		{
 			name:     "single pack size",
@@ -108,6 +114,12 @@ func TestCalculate(t *testing.T) {
 			order:    25001,
 			sizes:    defaultSizes,
 			expected: map[int]int{5000: 5, 250: 1},
+		},
+		{
+			name:     "non-greedy decomposition needed",
+			order:    9,
+			sizes:    []int{3, 5},
+			expected: map[int]int{3: 3},
 		},
 	}
 
@@ -162,5 +174,21 @@ func TestCalculateMinimizesPacks(t *testing.T) {
 
 	if _, has250 := result.Packs[250]; has250 {
 		t.Errorf("should use 1x500 not 2x250: %v", result.Packs)
+	}
+}
+
+func TestHintCase(t *testing.T) {
+	result := Calculate(14, []int{5, 12})
+
+	if result.Packs[5] != 3 {
+		t.Errorf("expected 3x5 for order 14 with sizes [5,12], got %v", result.Packs)
+	}
+
+	total := 0
+	for size, qty := range result.Packs {
+		total += size * qty
+	}
+	if total != 15 {
+		t.Errorf("expected total 15, got %d", total)
 	}
 }

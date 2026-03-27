@@ -18,57 +18,34 @@ func Calculate(order int, sizes []int) Result {
 	maxPack := sorted[0]
 	upperBound := order + maxPack
 
-	var bestSum int
-	var bestPacks map[int]int
-	bestCount := -1
+	dp := make([]int, upperBound+1)
+	from := make([]int, upperBound+1)
+	for i := 1; i <= upperBound; i++ {
+		dp[i] = -1
+	}
+
+	for i := 1; i <= upperBound; i++ {
+		for _, size := range sorted {
+			if size <= i && dp[i-size] >= 0 {
+				if dp[i] == -1 || dp[i-size]+1 < dp[i] {
+					dp[i] = dp[i-size] + 1
+					from[i] = size
+				}
+			}
+		}
+	}
 
 	for target := order; target <= upperBound; target++ {
-		packs, ok := decompose(target, sorted)
-		if !ok {
-			continue
-		}
-
-		count := 0
-		for _, v := range packs {
-			count += v
-		}
-
-		if bestCount == -1 || target < bestSum || (target == bestSum && count < bestCount) {
-			bestSum = target
-			bestPacks = packs
-			bestCount = count
-		}
-
-		if target == bestSum {
-			break
+		if dp[target] >= 0 {
+			result := make(map[int]int)
+			rem := target
+			for rem > 0 {
+				result[from[rem]]++
+				rem -= from[rem]
+			}
+			return Result{Packs: result}
 		}
 	}
 
-	if bestPacks == nil {
-		bestPacks = map[int]int{}
-	}
-
-	return Result{Packs: bestPacks}
-}
-
-func decompose(target int, sortedSizes []int) (map[int]int, bool) {
-	result := make(map[int]int)
-	remaining := target
-
-	for _, size := range sortedSizes {
-		if size <= 0 {
-			continue
-		}
-		if remaining >= size {
-			count := remaining / size
-			result[size] = count
-			remaining -= count * size
-		}
-	}
-
-	if remaining != 0 {
-		return nil, false
-	}
-
-	return result, true
+	return Result{Packs: map[int]int{}}
 }
